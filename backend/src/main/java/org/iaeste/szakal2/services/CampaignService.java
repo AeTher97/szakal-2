@@ -23,6 +23,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.*;
 
 @Service
@@ -53,6 +54,16 @@ public class CampaignService {
         Campaign campaign = getCampaignById(id);
         BeanUtils.copyProperties(campaignCreationDTO, campaign, Utils.getNullPropertyNames(campaignCreationDTO));
         return campaignRepository.save(campaign);
+    }
+
+    public Campaign endCampaign(UUID id) {
+        Campaign campaign = getCampaignById(id);
+        campaign.setEndDate(LocalDate.now());
+        contactJourneyRepository.findAllByCampaign(campaign).forEach(journey -> {
+            journey.setFinished(true);
+            contactJourneyRepository.save(journey);
+        });
+        return campaign;
     }
 
     public CampaignHomeDTO getCampaignHomeDTOById(UUID id) {

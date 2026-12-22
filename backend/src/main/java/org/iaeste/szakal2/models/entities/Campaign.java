@@ -27,6 +27,8 @@ public class Campaign {
     @NotNull
     private LocalDate startDate;
     @Setter
+    private LocalDate endDate;
+    @Setter
     private String description;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "campaign", fetch = FetchType.LAZY)
     @JsonIgnore

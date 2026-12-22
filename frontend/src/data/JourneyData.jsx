@@ -68,14 +68,14 @@ export const useTop10 = () => {
     const wsState = useWsTopic(`summary/${currentCampaign}`);
     const [top10, setTop10] = useState([]);
 
-    useData(`/campaigns/top10`,
+    const {loading} = useData(`/campaigns/top10`,
         (data) => {
             setTop10(data.usersWithCount)
         }, [currentCampaign, wsState],
         [{name: "campaignId", value: currentCampaign}],
         [currentCampaign === "none" || currentCampaign.length === 0 ? null : true])
 
-    return {top10}
+    return {top10, loading}
 }
 
 export const useAddContactJourney = () => {

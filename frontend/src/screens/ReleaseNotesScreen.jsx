@@ -12,6 +12,8 @@ export const releaseNotes = [
                                     description={"Przez zdarzające sie błędy w adresach E-mail, które uniemożliwiały resetowanie hasła, E-mail musi być teraz potwierdzony po rejestacji."}/>
                 <ReleaseNotesBullet title={"Wyszukiwanie firm i kontaktów po numerze telefonu"}
                                     description={"Dodane filtry które pozwalają znaleźć kontakt jeśli ktoś oddzwoni."}/>
+                <ReleaseNotesBullet title={"Zakańczanie akcji"}
+                                    description={"W zakładce akcje da się teraz zakończyć akcję co zakańcza wszystkie kontakty pod tą akcją."}/>
             </ReleaseNotesSection>
             <ReleaseNotesSection title={"Naprawione błędy"}>
                 <ReleaseNotesBullet title={"Poprawione placeholdery w wielu miejscach"}/>

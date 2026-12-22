@@ -7,6 +7,7 @@ import AddIcon from '@mui/icons-material/Add';
 import Button from "@mui/joy/Button";
 import TabHeader from "../misc/TabHeader";
 import AddCampaignDialog from "../campaigns/AddOrEditCampaignDialog";
+import EndCampaignDialog from "../campaigns/EndCampaignDialog";
 import {useCampaignsList} from "../../data/CampaignData";
 import Pagination from "../misc/Pagination";
 import {useMobileSize} from "../../utils/MediaQuery";
@@ -17,16 +18,23 @@ const CampaignsHome = memo(() => {
 
     const [currentPage, setCurrentPage] = useState(1);
     const [campaignDialogOpen, setCampaignDialogOpen] = useState(false);
+    const [endCampaignDialogOpen, setEndCampaignDialogOpen] = useState(false);
     const [editedCampaign, setEditedCampaign] = useState(null);
     const [addingCampaign, setAddingCampaign] = useState(false);
-    const {campaigns, loading, addCampaign, modifyCampaign, pageNumber}
+    const [endingCampaign, setEndingCampaign] = useState(false);
+    const {campaigns, loading, addCampaign, modifyCampaign, endCampaign, pageNumber}
         = useCampaignsList(currentPage - 1);
     const mobile = useMobileSize();
     const {hasRight} = useAccessRightsHelper();
 
-    const editCampaign = (campaign) =>{
+    const editCampaign = (campaign) => {
         setEditedCampaign(campaign)
         setCampaignDialogOpen(true)
+    }
+
+    const endCampaignOpen = (campaign) => {
+        setEditedCampaign(campaign)
+        setEndCampaignDialogOpen(true)
     }
 
     return (
@@ -42,7 +50,7 @@ const CampaignsHome = memo(() => {
                     </TabHeader>
                     <LinearProgress style={{visibility: loading ? "visible" : "hidden"}}/>
 
-                    <CampaignsTable campaigns={campaigns} editCampaign={editCampaign}/>
+                    <CampaignsTable campaigns={campaigns} editCampaign={editCampaign} endCampaign={endCampaignOpen}/>
                     {pageNumber > 1 && <Pagination firstAndLast={!mobile}
                                                    concise={mobile}
                                                    numberOfPages={pageNumber}
@@ -58,6 +66,13 @@ const CampaignsHome = memo(() => {
                                            setEditedCampaign(null);
                                            setCampaignDialogOpen(false);
                                            setAddingCampaign(false);
+                                       }}/>
+                    <EndCampaignDialog open={endCampaignDialogOpen}
+                                       editedCampaign={editedCampaign}
+                                       endCampaign={endCampaign}
+                                       close={() => {
+                                           setEditedCampaign(null);
+                                           setEndCampaignDialogOpen(false);
                                        }}/>
                 </div>}/>
             <Route path={"/*"} element={<NotFoundScreen/>}/>
