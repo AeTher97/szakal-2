@@ -22,6 +22,7 @@ export const useCampaignsList = (currentPage = 0) => {
             return [...current.filter(campaign => campaign.id !== data.id), data]
         }))
 
+
     const addCampaign = (name, startDate, userGroupId, description) => {
         post({
             name,
@@ -39,12 +40,17 @@ export const useCampaignsList = (currentPage = 0) => {
         }, `/campaigns/${id}`)
     }
 
+    const endCampaign = (id) => {
+        put({}, `/campaigns/${id}/end`)
+    }
+
     return {
         campaigns,
         addLoading: loadingPost,
         updateLoading: loadingPut,
         addCampaign,
         modifyCampaign,
+        endCampaign,
         pageNumber,
         loading,
         loaded

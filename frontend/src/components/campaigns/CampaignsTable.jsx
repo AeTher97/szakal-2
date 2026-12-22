@@ -3,9 +3,9 @@ import {Link, Sheet, Table, Typography} from "@mui/joy";
 import {formatLocalDate} from "../../utils/DateUtils";
 import PropTypes from "prop-types";
 
-const CampaignsTable = ({
-                            campaigns,
-                            editCampaign
+const CampaignsTable = ({ campaigns,
+                            editCampaign,
+                            endCampaign
                         }) => {
 
 
@@ -37,6 +37,9 @@ const CampaignsTable = ({
                         <Typography>Data rozpoczęcia</Typography>
                     </th>
                     <th style={{padding: "12px 6px"}}>
+                        <Typography>Data zakończenia</Typography>
+                    </th>
+                    <th style={{padding: "12px 6px"}}>
                         <Typography>Akcje</Typography>
                     </th>
                 </tr>
@@ -46,7 +49,11 @@ const CampaignsTable = ({
                     <tr key={campaign.id}>
                         <td>{campaign.name}</td>
                         <td>{formatLocalDate(campaign.startDate)}</td>
-                        <td><Link onClick={() => editCampaign(campaign)}>Edytuj</Link></td>
+                        <td>{formatLocalDate(campaign.endDate)}</td>
+                        <td><Link onClick={() => editCampaign(campaign)}>Edytuj</Link>
+                        {!campaign.endDate && <><span style={{marginRight: 5}}>,</span>
+                        <Link style={{color: "red"}} onClick={() => endCampaign(campaign)}>Zakończ</Link></>}
+                        </td>
                     </tr>
                 )}
                 </tbody>
@@ -57,7 +64,8 @@ const CampaignsTable = ({
 
 CampaignsTable.propTypes = {
     campaigns: PropTypes.array.isRequired,
-    editCampaign: PropTypes.func.isRequired
+    editCampaign: PropTypes.func.isRequired,
+    endCampaign: PropTypes.func.isRequired
 }
 
 export default CampaignsTable;

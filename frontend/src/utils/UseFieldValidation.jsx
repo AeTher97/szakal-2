@@ -8,6 +8,10 @@ export const UseFieldValidation = (initialValue = "", limit = 255, validation = 
         setValue(initialValue || "");
     }, [initialValue]);
 
+    useEffect(() => {
+        setIsValid(validation(value))
+    }, [validation]);
+
     const handleChange = (e) => {
         const newValue = e.target.value;
         setValue(newValue);

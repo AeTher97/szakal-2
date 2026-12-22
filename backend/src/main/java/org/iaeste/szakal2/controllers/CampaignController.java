@@ -81,4 +81,10 @@ public class CampaignController {
     public Top10DTO getTop10(@RequestParam UUID campaignId) {
         return campaignService.getTop10(campaignId);
     }
+
+    @PutMapping("/{id}/end")
+    @PreAuthorize("hasAuthority(@authorityBean.campaignModification())")
+    public Campaign endCampaign(@PathVariable("id") UUID id) {
+        return campaignService.endCampaign(id);
+    }
 }
